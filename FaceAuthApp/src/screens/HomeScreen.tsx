@@ -1,7 +1,7 @@
 /**
  * @file HomeScreen.tsx
  * @description Main dashboard for FaceAuth. Displays stats cards, primary
- * action buttons, and navigation links with glassmorphism styling and
+ * action buttons, and navigation links with see-through cards and
  * entrance animations.
  */
 
@@ -58,7 +58,7 @@ function readStats() {
 /**
  * Home dashboard screen.
  *
- * Renders four glassmorphism stats cards (people, logs, uploads,
+ * Renders four cards (people, logs, uploads,
  * network), two prominent action buttons (Enroll,
  * Authenticate), and bottom navigation links (Uploads, Settings).
  */
@@ -173,14 +173,12 @@ export const HomeScreen: React.FC<Props> = ({ navigation }) => {
                 ? `${stats.outdated} more must enrol again`
                 : 'Enrolled on this phone'
             }
-            icon="👤"
             color={COLORS.accent}
           />
           <MetricsCard
             title="Logs"
             value={stats.logs}
             subtitle="Saved on this phone"
-            icon="📋"
             color="#BB86FC"
           />
         </View>
@@ -195,14 +193,12 @@ export const HomeScreen: React.FC<Props> = ({ navigation }) => {
                   ? `Last: ${stats.lastUpload}`
                   : 'Nothing uploaded yet'
             }
-            icon="🔄"
             color={COLORS.amber}
           />
           <MetricsCard
             title="Network"
             value={isOnline ? 'Online' : 'Offline'}
             subtitle="Not needed to recognise a face"
-            icon="📡"
             color={isOnline ? '#00E676' : '#FF5252'}
           />
         </View>
@@ -222,7 +218,6 @@ export const HomeScreen: React.FC<Props> = ({ navigation }) => {
             onPress={handleEnroll}
             activeOpacity={0.8}
           >
-            <Text style={styles.actionIcon}>➕</Text>
             <View style={styles.actionTextContainer}>
               <Text style={styles.actionTitle}>Enroll New User</Text>
               <Text style={styles.actionDescription}>
@@ -237,7 +232,6 @@ export const HomeScreen: React.FC<Props> = ({ navigation }) => {
             onPress={handleAuthenticate}
             activeOpacity={0.8}
           >
-            <Text style={styles.actionIcon}>🔐</Text>
             <View style={styles.actionTextContainer}>
               <Text style={styles.actionTitle}>Authenticate</Text>
               <Text style={styles.actionDescription}>
@@ -257,7 +251,6 @@ export const HomeScreen: React.FC<Props> = ({ navigation }) => {
             onPress={() => navigation.navigate('Sync')}
             activeOpacity={0.7}
           >
-            <Text style={styles.footerLinkIcon}>☁️</Text>
             <Text style={styles.footerLinkText}>Uploads</Text>
           </TouchableOpacity>
 
@@ -268,7 +261,6 @@ export const HomeScreen: React.FC<Props> = ({ navigation }) => {
             onPress={() => navigation.navigate('Settings')}
             activeOpacity={0.7}
           >
-            <Text style={styles.footerLinkIcon}>⚙️</Text>
             <Text style={styles.footerLinkText}>Settings</Text>
           </TouchableOpacity>
         </Animated.View>
@@ -333,10 +325,6 @@ const styles = StyleSheet.create({
     backgroundColor: 'rgba(255, 184, 0, 0.08)',
     borderColor: 'rgba(255, 184, 0, 0.25)',
   },
-  actionIcon: {
-    fontSize: 28,
-    marginRight: 14,
-  },
   actionTextContainer: {
     flex: 1,
   },
@@ -372,10 +360,6 @@ const styles = StyleSheet.create({
     alignItems: 'center',
     paddingHorizontal: 16,
     paddingVertical: 8,
-  },
-  footerLinkIcon: {
-    fontSize: 18,
-    marginRight: 8,
   },
   footerLinkText: {
     fontSize: 15,

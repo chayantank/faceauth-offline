@@ -1,11 +1,5 @@
-/**
- * @file MetricsCard.tsx
- * @description Glassmorphism-style card for displaying a single metric.
- * Features a semi-transparent background and an animated number counter.
- */
-
 import React, { useEffect, useRef } from 'react';
-import { Animated, StyleSheet, Text, View } from 'react-native';
+import { Animated, StyleSheet, Text } from 'react-native';
 
 /** Props for the MetricsCard component. */
 export interface MetricsCardProps {
@@ -15,34 +9,15 @@ export interface MetricsCardProps {
   value: string | number;
   /** Optional smaller text below the value. */
   subtitle?: string;
-  /** Emoji icon rendered at the top-left. */
-  icon: string;
-  /** Accent color used for the icon background and value text. */
+  /** Colour of the value. */
   color: string;
 }
 
-/**
- * A premium glassmorphism-style card for displaying a key metric.
- *
- * The card fades-and-slides in on mount using React Native's Animated API.
- * If `value` is a number the component animates a count-up from 0.
- *
- * @example
- * ```tsx
- * <MetricsCard
- *   title="Enrolled Users"
- *   value={42}
- *   subtitle="Last enrolled 2h ago"
- *   icon="👤"
- *   color="#00D9FF"
- * />
- * ```
- */
+/** One figure with a title. Fades in, and counts up if the value is a number. */
 export const MetricsCard: React.FC<MetricsCardProps> = ({
   title,
   value,
   subtitle,
-  icon,
   color,
 }) => {
   const fadeAnim = useRef(new Animated.Value(0)).current;
@@ -97,9 +72,6 @@ export const MetricsCard: React.FC<MetricsCardProps> = ({
         },
       ]}
     >
-      <View style={[styles.iconContainer, { backgroundColor: `${color}20` }]}>
-        <Text style={styles.icon}>{icon}</Text>
-      </View>
       <Text style={styles.title}>{title}</Text>
       <Text style={[styles.value, { color }]}>{displayValue}</Text>
       {subtitle ? <Text style={styles.subtitle}>{subtitle}</Text> : null}
@@ -117,17 +89,6 @@ const styles = StyleSheet.create({
     margin: 6,
     borderWidth: 1,
     borderColor: 'rgba(255, 255, 255, 0.08)',
-  },
-  iconContainer: {
-    width: 40,
-    height: 40,
-    borderRadius: 12,
-    alignItems: 'center',
-    justifyContent: 'center',
-    marginBottom: 12,
-  },
-  icon: {
-    fontSize: 20,
   },
   title: {
     fontSize: 12,

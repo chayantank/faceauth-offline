@@ -77,7 +77,6 @@ function App(): React.JSX.Element {
       <SafeAreaProvider>
         <View style={styles.errorContainer}>
           <StatusBar barStyle="light-content" backgroundColor="#0B1120" />
-          <Text style={styles.errorIcon}>⚠️</Text>
           <Text style={styles.errorTitle}>The saved data could not be opened</Text>
           <Text style={styles.errorMessage}>{initError}</Text>
           <TouchableOpacity style={styles.errorButton} onPress={open}>
@@ -96,7 +95,6 @@ function App(): React.JSX.Element {
       <SafeAreaProvider>
         <View style={styles.loadingContainer}>
           <StatusBar barStyle="light-content" backgroundColor="#0B1120" />
-          <Text style={styles.loadingIcon}>🔐</Text>
           <Text style={styles.loadingTitle}>FaceAuth</Text>
           <Text style={styles.loadingSubtitle}>Opening the storage…</Text>
           <ActivityIndicator size="large" color="#00D9FF" style={styles.spinner} />
@@ -125,10 +123,6 @@ const styles = StyleSheet.create({
     alignItems: 'center',
     paddingHorizontal: 32,
   },
-  loadingIcon: {
-    fontSize: 48,
-    marginBottom: 16,
-  },
   loadingTitle: {
     fontSize: 28,
     fontWeight: '700',
@@ -149,10 +143,6 @@ const styles = StyleSheet.create({
     justifyContent: 'center',
     alignItems: 'center',
     paddingHorizontal: 32,
-  },
-  errorIcon: {
-    fontSize: 48,
-    marginBottom: 16,
   },
   errorTitle: {
     fontSize: 22,

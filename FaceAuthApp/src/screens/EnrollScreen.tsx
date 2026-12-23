@@ -121,7 +121,7 @@ export const EnrollScreen: React.FC<Props> = ({ navigation }) => {
         />
         {embeddings ? (
           <View style={styles.successOverlay}>
-            <Text style={styles.successIcon}>✅</Text>
+            <Text style={styles.successIcon}>{'\u2713'}</Text>
             <Text style={styles.successText}>Face read</Text>
           </View>
         ) : (
@@ -225,6 +225,7 @@ const styles = StyleSheet.create({
   },
   successIcon: {
     fontSize: 64,
+    color: COLORS.success,
     marginBottom: 12,
   },
   successText: {
