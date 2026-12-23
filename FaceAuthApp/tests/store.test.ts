@@ -85,7 +85,7 @@ test('without a saved key no storage is made', async () => {
   expect(phone.exists('current')).toBe(false);
 });
 
-describe('data from the version with the weak key', () => {
+describe('data from an earlier version of the app', () => {
   const oldPhone = () => {
     const phone = new FakePhone();
     const kv = new Memory();
@@ -95,8 +95,8 @@ describe('data from the version with the weak key', () => {
     kv.set('auth_logs', JSON.stringify([
       { id: 'l1', userId: 'p1', timestamp: 5, result: 'spoof_detected', similarityScore: 0.2, syncStatus: 'sent' },
     ]));
-    phone.keys.old = 'weak';
-    phone.stores.old = { key: 'weak', kv };
+    phone.keys.old = 'old-key';
+    phone.stores.old = { key: 'old-key', kv };
     return phone;
   };
 
@@ -104,7 +104,7 @@ describe('data from the version with the weak key', () => {
     const phone = oldPhone();
     const store = await openStore(phone);
     expect(store.people().map(p => [p.name, canMatch(p)])).toEqual([['Asha', false]]);
-    // The old uploads were made up, so "sent" logs still wait.
+    // Only a server's answer removes a log, so a "sent" one waits again.
     expect(store.logs()).toMatchObject([{ id: 'l1', personId: 'p1', result: 'spoof_suspected' }]);
     expect(phone.exists('old')).toBe(false);
     expect((await openStore(phone)).people()).toHaveLength(1);

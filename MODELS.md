@@ -45,7 +45,3 @@ A model's licence doesn't say whether its makers were allowed to use the trainin
 | Colours | BGR, 0 to 255 | RGB, 0 to 255 | BGR, 0 to 255 |
 | Face | Whole picture | Turned and scaled so eyes, nose and mouth sit at fixed points | Face box made 2.7 times larger |
 | Output | Boxes, points, scores | 128 numbers, compared by cosine similarity | Three shares; the second is "live" |
-
-## Before December 2026
-
-The [first version](https://github.com/chayantank/FaceAuth-NHAI-Hackathon), from June 2026, used two InsightFace models. InsightFace allows its models only for [non-commercial research](https://github.com/deepinsight/insightface/tree/master/model_zoo), so this repo starts without them and without that history.

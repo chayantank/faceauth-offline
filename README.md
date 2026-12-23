@@ -2,11 +2,11 @@
 
 A phone app that recognises a face on the phone itself, with no internet.
 
-You enrol a person once. After that the app finds the face, asks for a few head turns, and says who it is. Everything runs on the phone: three small models, about 12 MB together. I built it with React Native, first for NHAI Hackathon 7.0 in June 2026, and repaired it in December 2026.
+You enrol a person once. After that the app finds the face, asks for a few head turns, and says who it is. Everything runs on the phone: three small models, about 12 MB together. I built it with React Native. Started for NHAI Hackathon 7.0 in June 2026, finished in December 2026.
 
 **Don't use it to protect anything real.** Photos or a video of the right person can get past it. See [Security](#security).
 
-**What has been tested:** the core runs in automatic tests with the real models, and I measured its accuracy on a public photo set. The repaired app has not run on a phone yet. The list for that test is [here](docs/PHONE-TEST.md).
+**What has been tested:** the core runs in automatic tests with the real models, and I measured its accuracy on a public photo set. This version has not run on a phone yet. The list for that test is [here](docs/PHONE-TEST.md).
 
 ## How it works
 
@@ -98,7 +98,7 @@ I checked it with [`measure-challenge.ts`](FaceAuthApp/scripts/measure-challenge
 - A few flat photos pass because the face detector misplaces points, mostly on steep tilts. To get in, a photo must do this four times in the right order, and one wrong turn ends the attempt. By luck that is at most 1 in 16 per attempt. Aiming would be better, but none of the 60 photos showed both a left and a right turn in its 18 pictures.
 - Real people may be turned away too: only 34 of the 60 simulated heads were seen turning both ways.
 - The turned heads are photos wrapped on one rough head shape. Real heads may do better or worse. That is the first thing to check on a phone.
-- I dropped "look up" and "look down": the detector's points hardly move when a simulated head nods.
+- The app doesn't ask for "look up" or "look down": the detector's points hardly move when a simulated head nods.
 
 ## Security
 
@@ -117,7 +117,7 @@ I checked it with [`measure-challenge.ts`](FaceAuthApp/scripts/measure-challenge
 MiniFASNet looks for prints and screens. **I have not measured how many it catches**, so I can't give odds for the attacks that only it can stop.
 
 - **Storage:** MMKV with AES-256. The key has 192 random bits from the system's secure source and is kept in the iOS Keychain or behind the Android Keystore. If the key can't be read, the app says so and keeps the data.
-- **Updating from an older version:** enrolled people stay in the list but must enrol again, because the new model's numbers can't be compared with the old ones.
+- **Updating from an older version:** enrolled people stay in the list but must enrol again, because numbers from different models can't be compared.
 - **Known holes in packages:** `npm audit` lists many, nearly all in build tools. Three of the packages are inside the app (`query-string`, `decode-uri-component`, `nanoid`, all from React Navigation). They matter for apps that open links, which this one doesn't.
 - **Release builds** are still signed with React Native's public debug key. Make your own before you give the app to anyone.
 
@@ -143,7 +143,7 @@ MiniFASNet looks for prints and screens. **I have not measured how many it catch
 - [ONNX Runtime](https://onnxruntime.ai), [VisionCamera](https://github.com/mrousavy/react-native-vision-camera), [MMKV](https://github.com/mrousavy/react-native-mmkv)
 - LFW by the University of Massachusetts, Amherst
 
-The [first version](https://github.com/chayantank/FaceAuth-NHAI-Hackathon) is from June 2026.
+An AI assistant helped to build this project.
 
 ## Licence
 

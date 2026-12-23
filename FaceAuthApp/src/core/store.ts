@@ -150,8 +150,8 @@ export async function openStore(platform: Platform): Promise<Store> {
 }
 
 /**
- * Bring data over from the version that made its key with Math.random. Throws
- * before the old copy is deleted if anything is missing from the new one.
+ * Bring data over from an earlier version of the app. Throws before the old copy
+ * is deleted if anything is missing from the new one.
  */
 function copyOldData(old: KeyValue, kv: KeyValue): void {
   const store = new Store(kv);
@@ -160,7 +160,7 @@ function copyOldData(old: KeyValue, kv: KeyValue): void {
   const added = people.filter(p => !known.has(p.id));
   kv.set(ENROLMENTS, JSON.stringify([...store.people(), ...added]));
 
-  // Old uploads were simulated, so logs marked as sent were never sent either.
+  // All logs wait again, whatever their status: only a server's answer removes a log.
   const logs: Record<string, any>[] = JSON.parse(old.getString('auth_logs') ?? '[]');
   for (const l of logs) {
     const log: AuthLog = {

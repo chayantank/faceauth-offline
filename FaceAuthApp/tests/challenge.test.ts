@@ -36,7 +36,7 @@ test('a face squeezed far narrower than a turned head is not a turn', () => {
   expect(headTurn(start, squeezed)).toBeNull();
 });
 
-test('moving a still head sideways is not a turn (the old check fell for this)', () => {
+test('moving a still head sideways is not a turn', () => {
   const start = see(HEAD);
   expect(headTurn(start, see(HEAD, 0, 0, 0, 5, 0.8))).toBeNull();
 });

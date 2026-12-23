@@ -10,7 +10,7 @@ import { openStore } from '../core/store';
 import type { Platform, Store } from '../core/store';
 
 const CURRENT = { id: 'faceauth-v2', service: 'com.faceauth.app.db.v2' };
-/** Until December 2026: AES-128, with a key from Math.random. */
+/** Storage of earlier versions. Its data moves to the current one when the app opens. */
 const OLD = { id: 'faceauth-secure-db', service: 'com.faceauth.app.db' };
 
 const platform: Platform = {
