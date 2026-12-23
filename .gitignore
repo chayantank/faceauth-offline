@@ -1,0 +1,12 @@
+lfw-data
+.vscode
+*.code-workspace
+**/.DS_Store
+FaceAuthApp/vendor
+FaceAuthApp/.bundle
+FaceAuthApp/ios/Pods
+FaceAuthApp/node_modules
+FaceAuthApp/android/.gradle
+FaceAuthApp/android/app/build
+FaceAuthApp/android/build
+FaceAuthApp/ios/build
