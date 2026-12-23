@@ -4,6 +4,10 @@ About ten minutes, once the app is on the phone. The automatic tests can't check
 
 ## Put the app on an Android phone
 
+The short way: download `faceauth-test-app` from the latest [Android app](https://github.com/chayantank/faceauth-offline/actions/workflows/android.yml) run, unzip it, copy `app-release.apk` to the phone and open it there. Android asks you to allow installing from that source. It needs a 64-bit ARM phone.
+
+To build it yourself:
+
 You need Node 22.11 or newer, JDK 17 and the Android SDK. The first build downloads a lot and can take a long time. Keep at least 7 GB of disk free.
 
 1. On the phone, turn on **USB debugging** in the developer options, connect the cable and allow the computer. `adb devices` must list the phone as `device`.

@@ -46,7 +46,7 @@ npm start            # in one terminal
 npm run android      # in another, with the phone connected
 ```
 
-I have not compiled the Android app since the repair: my computer had no room for the build. Its JavaScript bundles without errors. The iOS project now includes the models, but I have not built it.
+GitHub builds the Android app after each change to its native side. You can download it from the latest "Android app" run under [Actions](https://github.com/chayantank/faceauth-offline/actions/workflows/android.yml) when you are signed in to GitHub. The iOS project includes the models, but I have not built it.
 
 ## Accuracy
 
